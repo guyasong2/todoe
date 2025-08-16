@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-md mx-auto mt-10 p-6 bg-white rounded shadow">
+  <h2 class="text-2xl font-bold mb-4">Sign Up</h2>
+  
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+
+    {# Show non-field errors only if there are any #}
+    {% if form.non_field_errors %}
+      <div class="bg-red-100 text-red-700 p-2 rounded">
+        {% for error in form.non_field_errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {# Render fields manually so we can control field-specific errors #}
+    {% for field in form %}
+      <div>
+        {{ field.label_tag }}
+        {{ field }}
+        
+        {% if field.errors %}
+          <div class="text-red-600 text-sm">
+            {% for error in field.errors %}
+              <p>{{ error }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 w-full">Sign Up</button>
+  </form>
+
+  <p class="mt-4 text-sm">
+    Already have an account?
+    <a href="{% url 'accounts:login' %}" class="text-blue-600 hover:underline">Login</a>
+  </p>
+</div>
+{% endblock %}
